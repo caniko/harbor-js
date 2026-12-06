@@ -29,5 +29,5 @@ in
   }
   // {
     inherit (bun) mkBunPackage mkBunToolchain mkBunDevShell mkBunWorkspaceDeps readPackageManagerVersion;
-    inherit (node) mkNodeToolchain mkNodeDevShell mkPnpmPackage readPnpmVersion;
+    inherit (node) mkNodeBinary mkNodeToolchain mkNodeDevShell mkPnpmPackage mkPnpmExePackage mkPnpmDeps readPnpmHashes readPnpmVersion;
   }
