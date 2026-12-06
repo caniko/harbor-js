@@ -3,12 +3,12 @@
 {
   mkJsLsp = {
     pkgs,
-    typescript ? pkgs.typescript-language-server,
+    typescriptLanguageServer ? pkgs.typescript-language-server,
     vtsls ? pkgs.vtsls,
     biome ? pkgs.biome,
     oxlint ? pkgs.oxlint,
   }: {
-    typescript-language-server = typescript;
-    inherit typescript vtsls biome oxlint;
+    typescript-language-server = typescriptLanguageServer;
+    inherit vtsls biome oxlint;
   };
 }
