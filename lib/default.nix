@@ -4,7 +4,8 @@
   harbor-meta ? null,
   opencodeLspLib ? null,
 }: let
-  mkTypescriptLsp = import ./typescript-lsp.nix {inherit opencodeLspLib;};
+  inherit (import ./lsp.nix) mkJsLsp;
+  mkTypescriptLsp = import ./typescript-lsp.nix {inherit opencodeLspLib mkJsLsp;};
   node = import ./node.nix {
     inherit (nixpkgs) lib;
     metaDevShell =
@@ -24,7 +25,7 @@
   };
 in
   {
-    inherit bun node;
+    inherit bun node mkJsLsp;
     timezone = harbor-meta.lib.timezone;
   }
   // {
