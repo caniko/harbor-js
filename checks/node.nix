@@ -29,30 +29,31 @@
     packageJson.packageManager = "pnpm@9.15.4";
   };
 in {
-  node-contract = assert node.readPnpmVersion {inherit packageJson;} == pkgs.pnpm_10.version;
-  assert fails (node.readPnpmVersion {packageJson.packageManager = "pnpm@latest";});
-  assert fails (node.readPnpmVersion {packageJson.packageManager = "yarn@1.22.0";});
-  assert fails (node.readPnpmVersion {packageJson = {};});
-  assert fails (node.mkNodeToolchain {
-    inherit pkgs;
-    packageJson.packageManager = "pnpm@0.0.0";
-  });
-  assert toolchain.nodejs == pkgs.nodejs;
-  assert !(pkgs.lib.hasInfix "pnpm install" shell.passthru.devShellSpec.shellHook);
-  # OpenCode gets a TypeScript server (and other editors find it on PATH)
-  # unless the profile is disabled.
-  assert hasPackage shell;
-  assert pkgs.lib.hasInfix "OPENCODE_CONFIG_CONTENT" shell.passthru.devShellSpec.shellHook;
-  assert !(hasPackage shellWithoutLsp);
-  assert !(pkgs.lib.hasInfix "OPENCODE_CONFIG_CONTENT" shellWithoutLsp.passthru.devShellSpec.shellHook);
-    pkgs.runCommand "harbor-js-node-contract" {
-      nativeBuildInputs = toolchain.packages;
-    } ''
-      test "$(node --version)" = "v${toolchain.nodejs.version}"
-      test "$(pnpm --version)" = "${toolchain.pnpm.version}"
-      mkdir -p "$out"
-      echo ok > "$out/result"
-    '';
+  node-contract =
+    assert node.readPnpmVersion {inherit packageJson;} == pkgs.pnpm_10.version;
+    assert fails (node.readPnpmVersion {packageJson.packageManager = "pnpm@latest";});
+    assert fails (node.readPnpmVersion {packageJson.packageManager = "yarn@1.22.0";});
+    assert fails (node.readPnpmVersion {packageJson = {};});
+    assert fails (node.mkNodeToolchain {
+      inherit pkgs;
+      packageJson.packageManager = "pnpm@0.0.0";
+    });
+    assert toolchain.nodejs == pkgs.nodejs;
+    assert !(pkgs.lib.hasInfix "pnpm install" shell.passthru.devShellSpec.shellHook);
+    # OpenCode gets a TypeScript server (and other editors find it on PATH)
+    # unless the profile is disabled.
+    assert hasPackage shell;
+    assert pkgs.lib.hasInfix "OPENCODE_CONFIG_CONTENT" shell.passthru.devShellSpec.shellHook;
+    assert !(hasPackage shellWithoutLsp);
+    assert !(pkgs.lib.hasInfix "OPENCODE_CONFIG_CONTENT" shellWithoutLsp.passthru.devShellSpec.shellHook);
+      pkgs.runCommand "harbor-js-node-contract" {
+        nativeBuildInputs = toolchain.packages;
+      } ''
+        test "$(node --version)" = "v${toolchain.nodejs.version}"
+        test "$(pnpm --version)" = "${toolchain.pnpm.version}"
+        mkdir -p "$out"
+        echo ok > "$out/result"
+      '';
 
   node-dev-shell = meta.devShellTests.mkCheck {
     inherit pkgs shell;
